@@ -1,0 +1,96 @@
+/* A página Sobre utiliza os mesmos padrões responsivos do site. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    width: 100%;
+    padding: 12px clamp(16px, 4vw, 48px);
+    background-color: #216DB3;
+}
+
+h1 {
+    flex: 1 1 220px;
+    margin: 0;
+    color: #ffffff;
+    background-color: transparent;
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    text-align: right;
+}
+
+header ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+}
+
+header ul li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 5px;
+    color: aliceblue;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+header ul li a:hover,
+header ul li a:focus-visible {
+    background-color: #006aa9;
+}
+
+body > p {
+    width: min(100% - 40px, 850px);
+    margin: clamp(30px, 6vw, 70px) auto;
+    padding: 0;
+    color: #2B2D83;
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.7;
+    text-align: left;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    h1 {
+        flex-basis: auto;
+        text-align: center;
+    }
+
+    header ul {
+        justify-content: center;
+    }
+
+    body > p {
+        width: calc(100% - 32px);
+        margin: 30px auto;
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+}
